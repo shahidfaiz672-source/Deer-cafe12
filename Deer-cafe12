@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deer Cafe | Greece</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* General Styles */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { background: #f8f5f2; color: #333; line-height: 1.6; }
+
+/* Header */
+header {
+    background: #3e2723;
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.logo { font-size: 24px; font-weight: 600; letter-spacing: 1px; }
+.logo span { color: #d7ccc8; }
+
+nav { display: flex; gap: 20px; }
+nav a { color: white; text-decoration: none; font-weight: 400; transition: 0.3s; }
+nav a:hover { color: #d7ccc8; }
+
+.menu-toggle { display: none; font-size: 28px; cursor: pointer; }
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1509042239860-f550ce710b93') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero h1 { font-size: 2.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+
+/* Sections */
+.section { padding: 60px 5%; text-align: center; }
+.section h2 { margin-bottom: 30px; color: #3e2723; font-size: 2rem; position: relative; display: inline-block; }
+.section h2::after { content:''; display:block; width: 50px; height: 3px; background: #d7ccc8; margin: 10px auto 0; }
+
+/* Menu Items */
+.menu-items { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+
+.card {
+    background: white;
+    width: 300px; /* Slightly wider for better image display */
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+.card:hover { transform: translateY(-5px); }
+
+.card img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
+.card h3 { margin: 15px 0 5px; color: #3e2723; }
+.card p { color: #666; margin-bottom: 15px; }
+
+button {
+    background: #3e2723;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+button:hover { background: #5d4037; }
+
+/* Order Form */
+#order { background: #efebe9; }
+.order-container {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    margin: 0 auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+input, select {
+    padding: 12px;
+    margin: 10px 0;
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+#orderSummary { 
+    text-align: left; 
+    margin: 10px 0; 
+    font-size: 0.9rem; 
+    color: #555;
+    min-height: 20px;
+}
+
+/* Admin Section */
+#admin { background: #3e2723; color: white; }
+#admin h2 { color: white; }
+#admin h2::after { background: #8d6e63; }
+
+.admin-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+.admin-controls input { width: 100%; margin: 0; }
+.admin-controls button { background: #8d6e63; }
+
+/* Footer */
+footer { background: #222; color: #aaa; text-align: center; padding: 20px; margin-top: auto; }
+
+/* WhatsApp Float */
+.whatsapp {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #25D366;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    text-decoration: none;
+    z-index: 100;
+    transition: transform 0.3s;
+}
+.whatsapp:hover { transform: scale(1.1); }
+
+/* Mobile Responsive */
+@media(max-width: 768px) {
+    .menu-toggle { display: block; }
+    nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #3e2723;
+        padding: 20px 0;
+        text-align: center;
+    }
+    nav.active { display: flex; }
+    .hero h1 { font-size: 1.8rem; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Deer <span>Cafe</span></div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav id="nav">
+        <a href="#about" onclick="toggleMenu()">About</a>
+        <a href="#menu" onclick="toggleMenu()">Menu</a>
+        <a href="#order" onclick="toggleMenu()">Order</a>
+        <a href="#admin" onclick="toggleMenu()">Admin</a>
+    </nav>
+    <button onclick="changeLang()" style="font-size: 0.8rem;">GR / EN</button>
+</header>
+
+<section class="hero">
+    <h1 id="heroText">Fresh Coffee, Warm Moments ☕</h1>
+</section>
+
+<section id="about" class="section">
+    <h2>About Us</h2>
+    <p id="aboutText" style="max-width: 600px; margin: 0 auto;">
+        Welcome to Deer Cafe in Greece. We serve premium coffee and delicious snacks in a cozy atmosphere.
+    </p>
+</section>
+
+<section id="menu" class="section">
+    <h2>Our Menu</h2>
+    <div class="menu-items">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348">
+            <h3>Espresso</h3>
+            <p>Strong and bold</p>
+            <p><b>€ <span id="price1">2.50</span></b></p>
+            <button onclick="addToOrder('Espresso')">Add to Order</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0">
+            <h3>Cappuccino</h3>
+            <p>Creamy & smooth</p>
+            <p><b>€ <span id="price2">3.00</span></b></p>
+            <button onclick="addToOrder('Cappuccino')">Add to Order</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e">
+            <h3>Chocolate Cake</h3>
+            <p>Homemade delight</p>
+            <p><b>€ <span id="price3">4.50</span></b></p>
+            <button onclick="addToOrder('Chocolate Cake')">Add to Order</button>
+        </div>
+
+    </div>
+</section>
+
+<section id="order" class="section">
+    <h2>Place Order</h2>
+    <div class="order-container">
+        <input type="text" id="customerName" placeholder="Your Name">
+        <div id="orderSummary">Selected Items: <span id="orderListDisplay">None</span></div>
+        <!-- Hidden select for logic, but we display text instead for better UX -->
+        <select id="orderList" multiple style="display:none;"></select>
+        
+        <button onclick="submitOrder()" style="width: 100%;">Order via WhatsApp</button>
+        <p id="orderMsg" style="margin-top:10px; color: green; font-weight:bold;"></p>
+    </div>
+</section>
+
+<section id="admin" class="section">
+    <h2>Admin Panel</h2>
+    <p style="margin-bottom: 20px;">Adjust menu prices (Saved locally)</p>
+    
+    <div class="admin-controls">
+        <div>
+            <label>Espresso Price (€)</label>
+            <input type="number" id="new1" placeholder="2.50">
+        </div>
+        <button onclick="updatePrice(1)">Update Espresso</button>
+
+        <div>
+            <label>Cappuccino Price (€)</label>
+            <input type="number" id="new2" placeholder="3.00">
+        </div>
+        <button onclick="updatePrice(2)">Update Cappuccino</button>
+
+        <div>
+            <label>Cake Price (€)</label>
+            <input type="number" id="new3" placeholder="4.50">
+        </div>
+        <button onclick="updatePrice(3)">Update Cake</button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Deer Cafe | Greece</p>
+</footer>
+
+<!-- Replace 300000000000 with actual phone number including country code (e.g., 306912345678) -->
+<a class="whatsapp" href="https://wa.me/300000000000" target="_blank">💬</a>
+
+<script>
+let cart = [];
+
+// Menu Toggle
+function toggleMenu() {
+   
